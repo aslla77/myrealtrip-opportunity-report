@@ -117,7 +117,7 @@ def analyze(wide, dest, rng):
     full_idx = pd.date_range(WIN_S, WIN_E, freq="MS")   # 고정 132개월(창 실제 길이)
     lvl = wide.reindex(full_idx)
     n_months = len(full_idx)
-    yoy = wide.pct_change(12)*100.0
+    yoy = wide.ffill().pct_change(12, fill_method=None)*100.0
     w = yoy.loc[WIN_S:WIN_E]
     if ANCHOR not in w.columns:
         print(f"[{dest}] SKIP: {ANCHOR} 없음"); return None

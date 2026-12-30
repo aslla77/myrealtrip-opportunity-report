@@ -53,7 +53,7 @@ def main():
         L.append("| 목적지 | 리드국 | 선행(개월) | 닮음corr | 우연아님z |")
         L.append("|---|---|---|---|---|")
         for _, r in wf.head(20).iterrows():
-            L.append(f"| {r.dest} | {r.country} | +{int(r.lead_months)} | {f(r.corr)} | {f(r.z)} |")
+            L.append(f"| {r.dest} | {r.country} | +{int(r.lead_months)} | {f(r['corr'])} | {f(r.z)} |")
         L.append("- 참고: 두 목적지 이상에서 일관 선행한 나라는 없음(동조화가 기본). 선행=보조 근거.")
         L.append("")
 

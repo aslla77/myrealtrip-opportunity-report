@@ -18,7 +18,7 @@ def recent_sum_yoy(s, n=12):
     s = s.dropna()
     if len(s) < n+1: return np.nan, np.nan
     recent = s.iloc[-n:]
-    yoy = (s.pct_change(12)*100).replace([np.inf,-np.inf], np.nan).iloc[-n:].clip(-100,200)
+    yoy = (s.ffill().pct_change(12, fill_method=None)*100).replace([np.inf,-np.inf], np.nan).iloc[-n:].clip(-100,200)
     return float(recent.sum()), (float(yoy.mean()) if yoy.notna().sum()>=6 else np.nan)
 
 def main():

@@ -21,7 +21,7 @@ OUT = "out"
 
 def recent_momentum(wide, s):
     if s not in wide.columns: return np.nan, None, None
-    yoy = (wide[s].pct_change(12)*100).replace([np.inf,-np.inf], np.nan)
+    yoy = (wide[s].ffill().pct_change(12, fill_method=None)*100).replace([np.inf,-np.inf], np.nan)
     yoy = yoy.clip(upper=YOY_CAP).loc[RS:RE].dropna()
     if len(yoy) < MIN_RECENT: return np.nan, None, None
     return float(yoy.mean()), f"{yoy.index.min():%Y-%m}", f"{yoy.index.max():%Y-%m}"
